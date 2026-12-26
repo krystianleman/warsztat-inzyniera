@@ -49,10 +49,12 @@ Problemy: https://github.com/krystianleman/warsztat-inzyniera/issues. Nie dołą
 - `testy`: testy i pliki wzorcowe (rysunki DWG/DXF z LibreDWG na GPL, pozostałe własne).
 - `skladanie`: źródła skilli, skrypt składający wtyczkę oraz instalator razem z częścią, która pobiera biblioteki (`doinstaluj.py`).
 
-Testy i składanie (Python 3.12, LibreDWG 0.15 w folderze z `WARSZTAT_LIBREDWG` i w PATH, biblioteki z `plugins/warsztat-inzyniera/program/wersje.txt`):
+Pełny opis rozwoju (zależności, środowisko, zmienne, testy, budowa) jest w [`CONTRIBUTING.md`](CONTRIBUTING.md). W skrócie (Python 3.12, biblioteki z `plugins/warsztat-inzyniera/program/wersje.txt`, LibreDWG i ODA z folderu danych lub z instalatora):
 ```
 $env:RELEASE_FOLDER_WERSJI = "$PWD\plugins\warsztat-inzyniera\program"
+$env:WARSZTAT_DANE = "$env:USERPROFILE\.warsztat-inzyniera"   # LibreDWG i ODA dla testów
 python testy/seria.py
+$env:WARSZTAT_LIBREDWG = "<folder z dwg2dxf.exe i dwgread.exe>"   # tylko do składania
 python skladanie/zloz.py
 ```
 
