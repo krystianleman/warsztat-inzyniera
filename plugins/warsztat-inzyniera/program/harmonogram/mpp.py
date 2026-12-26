@@ -7,11 +7,12 @@ import shutil
 import struct
 from pathlib import Path
 
+from rdzen import INSTALATOR
 from rdzen.narzedzia import BladCzytnika, katalog_programu, uruchom
 
 KATALOGI = {"   1", "   19", "   112", "   114"}  # dane projektu w MPP8, 9, 12 i 14
 BRAK_JAVY = ("plik MS Project (MPP) wymaga Javy, a nie ma jej na tym komputerze. Otwórz plik w MS Project i zapisz go jako XML "
-             "(Plik > Zapisz jako > Format XML), a potem odczytaj ten XML. Druga droga: doinstaluj Javę poleceniem: warsztat.py przygotuj mpp")
+             f"(Plik > Zapisz jako > Format XML), a potem odczytaj ten XML. Druga droga: uruchom instalator ze strony {INSTALATOR}, który pobiera Javę")
 
 
 def to_mpp(plik):

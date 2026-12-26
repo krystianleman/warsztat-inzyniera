@@ -1,4 +1,4 @@
-"""ODA File Converter: rozpakowany przez warsztat.py do folderu danych albo zainstalowany przez użytkownika."""
+"""ODA File Converter: rozpakowany przez instalator do folderu danych albo zainstalowany przez użytkownika."""
 import glob
 import os
 import shutil

@@ -21,7 +21,9 @@ from rdzen import WERSJA  # noqa: E402
 
 OPIS = ("Dokładny odczyt i kontrola plików budowlanych (DWG, DXF, IFC, PDF, kosztorysy, geodezja, harmonogramy, Word, Excel), "
         "przedmiary, porównania rewizji, obliczenia pomocnicze i dokumenty budowy. Liczby tworzy skrypt, nie model.")
-POMIJANE = {"__pycache__", ".pytest_cache", "LICENCJE.txt", "probka.dxf", "przyklady"}  # dwa ostatnie powstają niżej
+POMIJANE = {"__pycache__", ".pytest_cache", "LICENCJE.txt", "probka.dxf", "przyklady", "narzedzia"}  # próbka i przykłady powstają niżej, narzędzia niesie sam instalator
+LIBREDWG = Path(os.environ.get("WARSZTAT_LIBREDWG") or KOD / "narzedzia" / "libredwg")
+ADRES = "https://github.com/krystianleman/warsztat-inzyniera"
 LOGI = ("build_log_", "pelny_test_", "testy_powiazane_", "wgranie_")  # zapisuje je tam release.py
 
 
@@ -41,6 +43,8 @@ def licencje():
 def main():
     if CEL.exists():
         shutil.rmtree(CEL)
+    if not (LIBREDWG / "dwg2dxf.exe").is_file():
+        raise SystemExit("BŁĄD: brak LibreDWG; podaj folder z dwg2dxf.exe i dwgread.exe w zmiennej WARSZTAT_LIBREDWG")
     rynek = CEL / "wtyczka"
     wt = rynek / "warsztat-inzyniera"
     shutil.copytree(KOD, wt / "program", ignore=lambda d, n: [x for x in n if x in POMIJANE or x.startswith(LOGI)])
@@ -62,12 +66,20 @@ def main():
     (wt / ".claude-plugin").mkdir()
     (wt / ".claude-plugin" / "plugin.json").write_text(json.dumps(
         {"name": "warsztat-inzyniera", "displayName": "Warsztat inżyniera", "version": WERSJA if WERSJA.count(".") == 2 else WERSJA + ".0", "description": OPIS,
-         "author": {"name": "Warsztat inżyniera"}, "keywords": ["budownictwo", "dwg", "ifc", "przedmiar", "kosztorys"]}, ensure_ascii=False, indent=2), "utf-8")
+         "author": {"name": "Warsztat inżyniera"}, "homepage": ADRES, "repository": ADRES, "license": "GPL-3.0-or-later",
+         "keywords": ["budownictwo", "dwg", "ifc", "przedmiar", "kosztorys"]}, ensure_ascii=False, indent=2), "utf-8")
     (rynek / ".claude-plugin").mkdir()
     (rynek / ".claude-plugin" / "marketplace.json").write_text(json.dumps(
         {"name": "warsztat-lokalny", "owner": {"name": "Warsztat inżyniera"}, "description": "Warsztat inżyniera zainstalowany na tym komputerze",
          "plugins": [{"name": "warsztat-inzyniera", "source": "./warsztat-inzyniera", "description": OPIS}]}, ensure_ascii=False, indent=2), "utf-8")
     (wt / "LICENCJE.md").write_text((TU / "licencje_wstep.md").read_text("utf-8").strip() + "\n\n" + licencje() + "\n", "utf-8")
+
+    shutil.copyfile(TU / "README_wtyczki.md", wt / "README.md")
+    shutil.copyfile(LIBREDWG / "COPYING.txt", wt / "LICENSE")
+    # Poza folderem wtyczki: pobieranie bibliotek i programy binarne należą tylko do instalatora.
+    (rynek / "instalator").mkdir()
+    shutil.copyfile(TU / "doinstaluj.py", rynek / "instalator" / "doinstaluj.py")
+    shutil.copytree(LIBREDWG, rynek / "instalator" / "libredwg")
 
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:

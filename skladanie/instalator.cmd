@@ -107,7 +107,9 @@ try {
     Move-Item -LiteralPath $nowa -Destination $cel
 
     Pisz '[2/5] Sprawdzam, co już masz...'
-    $start = Join-Path $cel 'warsztat-inzyniera\program\warsztat.py'
+    $program = Join-Path $cel 'warsztat-inzyniera\program'
+    $start = Join-Path $program 'warsztat.py'
+    $doinst = Join-Path $cel 'instalator\doinstaluj.py'
     $py = ZnajdzPythona
     $claude = ZnajdzClaude
     Pisz ('      Claude                       ' + $(if ($claude) { "jest, podepnę wtyczkę: $claude" } else { 'brak -> resztę przygotuję, a wtyczkę podepniesz po jego instalacji' }))
@@ -115,17 +117,17 @@ try {
     if ($env:WARSZTAT_PROBA -eq 'python') { ZainstalujPythona }
     if (-not $py) { ZainstalujPythona; $py = ZnajdzPythona }
     if (-not $py) { throw 'Python 3.12 nadal nie działa mimo instalacji.' }
-    $w = Uruchom $py @('-X', 'utf8', $start, '--dane', $DOM, 'przeglad')
+    $w = Uruchom $py @('-X', 'utf8', $doinst, '--program', $program, '--dane', $DOM, 'przeglad')
     if ($script:kod -ne 0) { throw $w }
     $w -split "`n" | ForEach-Object { Pisz "      $_" }
 
     Pisz '[3/5] Dociągam to, czego brakuje (przy pierwszej instalacji ok. 1 GB na dysku i 5-15 minut, okno może długo stać bez zmian)...'
-    $w = Uruchom $py @('-X', 'utf8', $start, '--dane', $DOM, 'przygotuj', 'wszystko') -pokaz
+    $w = Uruchom $py @('-X', 'utf8', $doinst, '--program', $program, '--dane', $DOM, 'przygotuj', 'wszystko') -pokaz
     if ($script:kod -ne 0) { throw "Nie udało się pobrać brakujących części:`n$w" }
 
     Pisz '[4/5] Próba kontrolna: odczyt przykładowego rysunku...'
     $wyn = Join-Path $DOM 'proba'
-    $w = Uruchom $py @('-X', 'utf8', $start, '--dane', $DOM, (Join-Path $cel 'warsztat-inzyniera\program\probka.dxf'), '--wynik', $wyn)
+    $w = Uruchom $py @('-X', 'utf8', $start, '--dane', $DOM, (Join-Path $program 'probka.dxf'), '--wynik', $wyn)
     if ($script:kod -ne 0 -or $w -notmatch 'Bilans się zgadza') { throw "Próba kontrolna nie powiodła się:`n$w" }
     Remove-Item -LiteralPath $wyn -Recurse -Force
 
@@ -135,6 +137,15 @@ try {
         Pisz 'Warsztat jest gotowy, ale nie znalazłam Claude na tym komputerze.' 'Yellow'
         Pisz 'Zainstaluj Claude (claude.com/download), otwórz raz zakładkę Code i uruchom ten plik ponownie.' 'Yellow'
         exit 1
+    }
+    # Wtyczka z katalogu lub z GitHuba: druga, lokalna kopia dałaby podwójne skille.
+    $w = Uruchom $c @('plugin', 'list')
+    if ($w -match 'warsztat-inzyniera@(?!warsztat-lokalny)[\w-]+') {
+        Pisz "      Masz już wtyczkę $($Matches[0]); zostaje ona, dołożyłam tylko biblioteki i konwertery."
+        $null = Uruchom $c @('plugin', 'uninstall', $WTYCZKA, '--scope', 'user')
+        $null = Uruchom $c @('plugin', 'marketplace', 'remove', $RYNEK)
+        Pisz 'GOTOWE. Otwórz w Claude nową rozmowę (zakładka Code) i wskaż plik albo folder z projektem.' 'Green'
+        exit 0
     }
     # Poprzednia instalacja: usunąć i dodać, bo wtyczka w tej samej wersji nie odświeża się sama.
     $null = Uruchom $c @('plugin', 'uninstall', $WTYCZKA, '--scope', 'user')

@@ -377,7 +377,7 @@ class BrakBiblioteki(Baza):
         p = self.t / "a.dwg"
         p.write_bytes(b"AC1032")
         with mock.patch.object(rejestr, "MODULY", ("cad",)), mock.patch.object(rejestr.importlib, "import_module", bez):
-            with self.assertRaisesRegex(BladCzytnika, "brakuje biblioteki ezdxf; doinstaluj: warsztat.py przygotuj cad"):
+            with self.assertRaisesRegex(BladCzytnika, "brakuje biblioteki ezdxf; pobiera ją instalator"):
                 rejestr.dla_pliku(p)
         rejestr.BRAKI.clear()
 

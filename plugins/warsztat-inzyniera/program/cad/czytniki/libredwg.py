@@ -1,17 +1,20 @@
 """LibreDWG: DWG -> DXF oraz niezależnie DWG -> JSON."""
 import json
+import os
 import shutil
 from pathlib import Path
 
+from rdzen import INSTALATOR
 from rdzen.narzedzia import BladCzytnika, katalog_programu, uruchom
 
 NAZWA = "LibreDWG"
 
 
 def znajdz():
-    lokalny = katalog_programu() / "narzedzia" / "libredwg"
-    if (lokalny / "dwg2dxf.exe").is_file() and (lokalny / "dwgread.exe").is_file():
-        return lokalny
+    dane = os.environ.get("WARSZTAT_DANE")  # tu rozkłada go instalator
+    for k in ([Path(dane) / "libredwg"] if dane else []) + [katalog_programu() / "narzedzia" / "libredwg"]:
+        if (k / "dwg2dxf.exe").is_file() and (k / "dwgread.exe").is_file():
+            return k
     p = shutil.which("dwg2dxf")
     if p and shutil.which("dwgread", path=str(Path(p).parent)):
         return Path(p).parent
@@ -29,7 +32,7 @@ def konwertuj(dwg, roboczy):
     """Zwraca (plik_dxf, spis_json albo None, komunikaty, uwagi)."""
     kat = znajdz()
     if not kat:
-        raise BladCzytnika("nie znaleziono LibreDWG (folder narzedzia\\libredwg)")
+        raise BladCzytnika(f"brak konwertera LibreDWG, więc DWG nie da się odczytać. Wtyczka go nie zawiera; użytkownik uruchamia instalator ze strony {INSTALATOR}")
     dxf, js = roboczy / "libredwg.dxf", roboczy / "libredwg.json"
     kod, kom = uruchom([kat / "dwg2dxf", "-y", "-o", dxf, dwg], roboczy)
     if not dxf.is_file() or dxf.stat().st_size == 0:

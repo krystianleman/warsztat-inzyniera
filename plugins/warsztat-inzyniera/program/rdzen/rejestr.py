@@ -12,6 +12,7 @@ import importlib.util
 import inspect
 from pathlib import Path
 
+from rdzen import INSTALATOR
 from rdzen.narzedzia import BladCzytnika
 
 # Kolejność ma znaczenie: „kosztorys” wybiera swoje XLSX przed „biuro”, a „geo” rozpoznaje też zwykły tekst z punktami, więc pyta się go na końcu.
@@ -38,7 +39,7 @@ def silniki():
 def braki():
     """Zdanie o modułach bez bibliotek; bez niego „nieznany format” byłby fałszywą odpowiedzią."""
     list(silniki())
-    return "".join(f" Moduł „{n}” jest wyłączony, bo brakuje biblioteki {b}; doinstaluj: warsztat.py przygotuj {n}." for n, b in BRAKI.items())
+    return "".join(f" Moduł „{n}” jest wyłączony, bo brakuje biblioteki {b}; pobiera ją instalator ze strony {INSTALATOR}." for n, b in BRAKI.items())
 
 
 def formaty():

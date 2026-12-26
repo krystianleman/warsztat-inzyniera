@@ -19,7 +19,7 @@ Potrzebne: Windows 10/11 x64 i Claude Code (w programie Claude na komputer: zak�
 
 **Jednym plikiem:** pobierz `Zainstaluj_Warsztat_inzyniera.cmd` z [wydania](https://github.com/krystianleman/warsztat-inzyniera/releases/latest) i uruchom. Plik nie ma podpisu cyfrowego, więc Windows może ostrzec; sumę SHA-256 podaje strona wydania.
 
-**Z Claude Code** (gdy masz Pythona 3.12):
+**Z Claude Code** (sama wtyczka, bez bibliotek i konwerterów; do pracy potrzebuje jeszcze powyższego instalatora, który wykryje ją i nie doda drugiej):
 ```
 claude plugin marketplace add krystianleman/warsztat-inzyniera
 claude plugin install warsztat-inzyniera@warsztat-inzyniera
@@ -33,12 +33,12 @@ claude plugin install warsztat-inzyniera@warsztat-inzyniera
 
 ## Co pobiera i gdzie pisze
 - Pisze w `%USERPROFILE%\.warsztat-inzyniera` (ok. 1 GB: środowisko, biblioteki, indeksy) i w folderach wyników, domyślnie obok czytanego pliku. Oryginałów nie zmienia.
-- Pobiera: Pythona 3.12 z python.org (gdy go brak), biblioteki z PyPI, Javę z Adoptium (do MPP) i ODA File Converter z opendesign.com. Podpisy Pythona i ODA oraz suma Javy są sprawdzane. ODA File Converter to osobny program z własnymi warunkami i nie jest tu rozpowszechniany.
+- Sama wtyczka niczego nie pobiera. Robi to instalator uruchomiony przez Ciebie: Pythona 3.12 z python.org (gdy go brak), biblioteki z PyPI, Javę z Adoptium (do MPP) i ODA File Converter z opendesign.com. Podpisy Pythona i ODA oraz suma Javy są sprawdzane. ODA File Converter to osobny program z własnymi warunkami i nie jest tu rozpowszechniany. LibreDWG jest w pliku instalatora.
 - Pliki czyta lokalnie i nigdzie ich nie wysyła. To, co Claude przeczyta z wyników, staje się częścią Twojej rozmowy z Claude.
 - Odinstalowanie: `Zainstaluj_Warsztat_inzyniera.cmd /odinstaluj`.
 
 ## Ograniczenia
-- Wersja 0.1. Sprawdzona na plikach wzorcowych i próbnych, a nie na dużym zbiorze prawdziwych projektów. Prawdziwych plików MPP i ATH z Normy jeszcze nie sprawdzono.
+- Wersja 0.1.1. Sprawdzona na plikach wzorcowych i próbnych, a nie na dużym zbiorze prawdziwych projektów. Prawdziwych plików MPP i ATH z Normy jeszcze nie sprawdzono.
 - Obliczenia są pomocnicze. Nie zastępują projektanta ani sprawdzenia przez osobę z uprawnieniami.
 - RVT nie jest czytany; wyeksportuj model do IFC.
 
@@ -47,9 +47,9 @@ Problemy: https://github.com/krystianleman/warsztat-inzyniera/issues. Nie dołą
 ## Repozytorium
 - `plugins/warsztat-inzyniera`: wtyczka; kod programu jest w `program`.
 - `testy`: testy i pliki wzorcowe (rysunki DWG/DXF z LibreDWG na GPL, pozostałe własne).
-- `skladanie`: źródła skilli i skrypt składający wtyczkę oraz instalator.
+- `skladanie`: źródła skilli, skrypt składający wtyczkę oraz instalator razem z częścią, która pobiera biblioteki (`doinstaluj.py`).
 
-Testy i składanie (Python 3.12, biblioteki z `plugins/warsztat-inzyniera/program/wersje.txt`):
+Testy i składanie (Python 3.12, LibreDWG 0.15 w folderze z `WARSZTAT_LIBREDWG` i w PATH, biblioteki z `plugins/warsztat-inzyniera/program/wersje.txt`):
 ```
 $env:RELEASE_FOLDER_WERSJI = "$PWD\plugins\warsztat-inzyniera\program"
 python testy/seria.py
@@ -57,7 +57,7 @@ python skladanie/zloz.py
 ```
 
 ## Licencja
-GPL-3.0-or-later. Wtyczka zawiera niezmienione programy LibreDWG 0.15 (GPL-3.0-or-later); ich źródła są dołączone do wydania. Biblioteki: `plugins/warsztat-inzyniera/LICENCJE.md`. DWG i AutoCAD to znaki towarowe Autodesk, Inc. Projekt nie jest związany z Autodesk, Open Design Alliance ani Anthropic.
+GPL-3.0-or-later. Instalator zawiera niezmienione programy LibreDWG 0.15 (GPL-3.0-or-later); ich źródła są dołączone do wydania. Biblioteki: `plugins/warsztat-inzyniera/LICENCJE.md`. DWG i AutoCAD to znaki towarowe Autodesk, Inc. Projekt nie jest związany z Autodesk, Open Design Alliance ani Anthropic.
 
 ## In English
 A Claude Code plugin for Windows that reads construction files (DWG, DXF, IFC, PDF, cost estimates, survey data, schedules, Word, Excel), compares revisions, makes quantity take-offs and fills in site documents. Every number comes from a script, never from the language model, and anything unread or uncertain is reported. The program and its reports are in Polish.

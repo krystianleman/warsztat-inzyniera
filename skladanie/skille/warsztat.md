@@ -35,4 +35,4 @@ Od kilku plików wzwyż pracuj na indeksie, a nie plik po pliku.
 
 Jeśli w sesji jest narzędzie `fastsh`, wolno nim: znaleźć pliki po nazwie i rozszerzeniu, uruchamiać polecenia `warsztat` równolegle, przeszukiwać pliki tekstowe. Nie wolno nim: szukać treści w PDF, DOCX, XLSX, DWG i IFC (brak trafień nic tam nie znaczy, od tego jest `indeks szukaj`), liczyć przez `awk`, ani brać uciętej odpowiedzi za całość. Bez fastsh działa zwykła powłoka.
 
-`warsztat stan` pokazuje, co jest zainstalowane; `warsztat przygotuj wszystko` doinstalowuje braki.
+`warsztat stan` pokazuje, co jest zainstalowane, a czego brakuje. Braki uzupełnia instalator, który uruchamia użytkownik.

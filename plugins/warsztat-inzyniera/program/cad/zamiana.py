@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 
 from cad.czytniki import oda
+from rdzen import INSTALATOR
 from rdzen.narzedzia import BladCzytnika, kopia_robocza
 
 BINARNY = b"AutoCAD Binary DXF"
@@ -86,7 +87,7 @@ def _main(argi, pisz):
         else:
             p.error(f"nie ma takiego pliku ani folderu: {w}")
     if not oda.znajdz():
-        raise BladCzytnika("brak ODA File Converter, a tylko on zapisuje DWG. Doinstaluj: warsztat.py przygotuj oda")
+        raise BladCzytnika(f"brak ODA File Converter, a tylko on zapisuje DWG. Pobiera go instalator ze strony {INSTALATOR}")
     dobre = zastrz = 0
     for x, cel in praca:
         cel = cel.with_name(cel.stem + oda.TYPY[a.na])

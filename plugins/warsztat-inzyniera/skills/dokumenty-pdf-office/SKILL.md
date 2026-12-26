@@ -22,7 +22,7 @@ description: "Odczyt dokumentów PDF, Word (DOCX) i Excel (XLSX): opisy technicz
 
 **Folder lub plik podany bez pełnej ścieżki** jest w bieżącym katalogu: zacznij od wypisania jego zawartości. Nie przeszukuj dysków ani innych folderów. Gdy go tam nie ma, zapytaj o ścieżkę; folder o tej samej nazwie w innym miejscu to może być inna budowa.
 
-W PowerShell poprzedź całość znakiem `&`. Niżej ten początek jest zapisany jako `warsztat`. Gdy pierwszego pliku nie ma, użyj `py -3.12` zamiast niego: biblioteki doinstalują się same (kilka minut, limit czasu ustaw na 10 minut). Gdy nie ma też Pythona 3.12, poproś użytkownika o uruchomienie pliku „Zainstaluj Warsztat inżyniera.cmd”.
+W PowerShell poprzedź całość znakiem `&`. Niżej ten początek jest zapisany jako `warsztat`. Gdy pierwszego pliku nie ma albo program zgłasza brak bibliotek lub konwertera, poproś użytkownika, żeby sam pobrał i uruchomił instalator ze strony https://github.com/krystianleman/warsztat-inzyniera/releases/latest. Sam niczego nie pobieraj ani nie instaluj.
 
 - `warsztat PLIK... --wynik FOLDER` czyta plik i wypisuje folder wyniku (`dane.json`, `tabele.xlsx`, `raport.html`). Kod 1 = są braki, 2 = błąd. Bez `--wynik` folder powstaje obok pliku. Tego samego pliku nie czytaj drugi raz: pytaj o gotowy wynik.
 - `warsztat pytaj WYNIK podsumowanie` zacznij od tego. Potem `pytaj WYNIK NAZWA_LISTY`, np. `pytaj WYNIK obiekty`, z filtrami `--typ --warstwa --miejsce --status --nazwa --uchwyt --szukaj TEKST`, liczenie sztuk przez `--policz POLE,POLE`, dalsze strony przez `--limit N --od N`, wszystkie pola przez `--pelne`. Lista `raport` to braki i niepewności. Nie otwieraj `dane.json` w całości.

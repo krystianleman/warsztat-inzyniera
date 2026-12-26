@@ -1,11 +1,14 @@
 {
   "name": "warsztat-inzyniera",
   "displayName": "Warsztat inżyniera",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Dokładny odczyt i kontrola plików budowlanych (DWG, DXF, IFC, PDF, kosztorysy, geodezja, harmonogramy, Word, Excel), przedmiary, porównania rewizji, obliczenia pomocnicze i dokumenty budowy. Liczby tworzy skrypt, nie model.",
   "author": {
     "name": "Warsztat inżyniera"
   },
+  "homepage": "https://github.com/krystianleman/warsztat-inzyniera",
+  "repository": "https://github.com/krystianleman/warsztat-inzyniera",
+  "license": "GPL-3.0-or-later",
   "keywords": [
     "budownictwo",
     "dwg",
