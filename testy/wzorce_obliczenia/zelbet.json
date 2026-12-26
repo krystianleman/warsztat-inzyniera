@@ -1,0 +1,25 @@
+{
+ "format": "warsztat-obliczenia",
+ "wersja_formatu": 1,
+ "jednostki": {"dlugosc": "m", "przekroj": "mm", "sila": "kN", "naprezenie": "MPa"},
+ "zadania": [
+  {
+   "typ": "zelbet_zginanie",
+   "nazwa": "Belka 30x50",
+   "norma": "PN-EN 1992-1-1:2008",
+   "b": 300,
+   "h": 500,
+   "klasa_betonu": "C30/37",
+   "alfa_cc": 1.0,
+   "gamma_C": 1.4,
+   "gamma_S": 1.15,
+   "fyk": 500,
+   "Es": 200000,
+   "otulina": 30,
+   "strzemie": 8,
+   "prety": {"liczba": 4, "srednica": 20},
+   "M_Ed": 180,
+   "kombinacja": "SGN"
+  }
+ ]
+}

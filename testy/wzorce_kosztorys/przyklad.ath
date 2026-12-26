@@ -1,0 +1,76 @@
+[KOSZTORYS ATHENASOFT]
+co=Copyright Athenasoft sp. z o.o.
+wf=4
+pr=NORMA 4.29
+op=1
+
+[STRONA TYT]
+na=KOSZTORYS OFERTOWY
+nb=Œwietlica w ¯ó³winie
+[NARZUTY NORMA 1]
+na=VAT	V
+wa=0	1	0	PLN
+[RMS ZEST 1]
+ty=R
+na=robocizna
+id=999
+jm=r-g	149
+cw=24.5	PLN
+[ELEMENT 1]
+na=INSTALACJA C.O.
+id=1
+nu=1
+[ELEMENT 2]
+na=Ruroci¹gi
+id=2
+nu=1.1
+[POZYCJA]
+id=3
+nu=1
+pd=	KNR 2-15	0403-01
+na=Ruroci¹gi stalowe o œrednicy 15 mm
+jm=m	010
+ob=50
+kj=11.215	5.537	0
+cj=26.88
+wn=366.75	139.7
+[PRZEDMIAR]
+wo=30	1	3*10
+wo=20	1	#p1-10
+[RMS 1]
+nz=0,31
+[ELEMENT 2]
+na=Zawory
+id=4
+nu=1.2
+[POZYCJA]
+id=5
+nu=2
+pd=	KNR 2-15	0411-04
+na=Zawory przelotowe gwintowane
+jm=szt.
+ob=2
+kj=20.351	41.5065	0
+cj=83.89
+wn=26.62	17.44
+[POZYCJA]
+id=6
+nu=3
+pd=kalk. w³asna
+na=Zawory stalowe
+jm=szt.
+ob=2
+kj=8.227	0	0
+cj=15.19
+wn=10.76	3.16
+[ELEMENT 1]
+na=MALOWANIE
+nu=2
+[POZYCJA]
+nu=4
+na=Malowanie œcian
+jm=m2
+ob=28,13
+cj=0
+[PRZEDMIAR]
+wo=28.13	1	28,13

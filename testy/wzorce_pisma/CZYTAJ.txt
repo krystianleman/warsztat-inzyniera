@@ -1,0 +1,2 @@
+Pliki wzorcowe testów pisma: tworzy je generuj.py; dane zmyślone.
+szablon.docx: znaczniki rozbite na fragmenty, w tabeli, nagłówku, stopce, polu tekstowym i przypisie.

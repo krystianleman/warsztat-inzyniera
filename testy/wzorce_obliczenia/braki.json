@@ -1,0 +1,34 @@
+{
+ "format": "warsztat-obliczenia",
+ "wersja_formatu": 1,
+ "jednostki": {"dlugosc": "m", "przekroj": "mm", "sila": "kN", "naprezenie": "MPa"},
+ "zadania": [
+  {
+   "typ": "zelbet_zginanie",
+   "nazwa": "Belka bez klasy betonu i otuliny",
+   "norma": "PN-EN 1992-1-1:2008",
+   "b": 300,
+   "h": 500,
+   "alfa_cc": 1.0,
+   "gamma_C": 1.4,
+   "gamma_S": 1.15,
+   "fyk": 500,
+   "Es": 200000,
+   "strzemie": 8,
+   "prety": {"liczba": 4, "srednica": 20},
+   "M_Ed": 180
+  },
+  {
+   "typ": "rama",
+   "nazwa": "Belka bez kombinacji i podpór",
+   "norma": "PN-EN 1990:2004",
+   "materialy": [{"nazwa": "S235", "E": 210000}],
+   "przekroje": [{"nazwa": "IPE 300", "A": 5381, "I": 83560000}],
+   "wezly": [{"nazwa": "A", "x": 0, "y": 0}, {"nazwa": "B", "x": 6, "y": 0}],
+   "prety": [{"nazwa": "B1", "od": "A", "do": "B", "material": "S235", "przekroj": "IPE 300", "polaczenie_od": "sztywne", "polaczenie_do": "sztywne"}],
+   "przypadki": [{"nazwa": "G"}],
+   "obciazenia": [{"rodzaj": "ciagle", "przypadek": "G", "pret": "B1", "kierunek": "Y", "q1": -10, "q2": -10, "x1": 0, "x2": 6}]
+  },
+  {"typ": "przekroj", "nazwa": "Prostokąt poprawny", "ksztalt": {"rodzaj": "prostokat", "b": 100, "h": 100}}
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "opis": "Przykład mapy: pozycje kosztorysu z testu Zgodnosc w test_zestawienia.py",
+ "powiazania": [
+  {
+   "lp": "1",
+   "wielkosc": "sztuki",
+   "nazwa": "OKNO"
+  },
+  {
+   "lp": "2",
+   "wielkosc": "długość",
+   "warstwa": "SCIANY",
+   "mnoznik": "2,5",
+   "jednostka": "m2"
+  },
+  {
+   "lp": "3",
+   "wielkosc": "pole",
+   "warstwa": "POSADZKI"
+  },
+  {
+   "lp": "4",
+   "wielkosc": "długość",
+   "warstwa": "SCIANY"
+  },
+  {
+   "lp": "5",
+   "wielkosc": "sztuki",
+   "nazwa": "DRZWI"
+  },
+  {
+   "lp": "99",
+   "wielkosc": "sztuki",
+   "nazwa": "OKNO"
+  }
+ ]
+}

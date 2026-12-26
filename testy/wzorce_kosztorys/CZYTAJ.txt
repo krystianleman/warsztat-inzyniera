@@ -1,0 +1,2 @@
+przyklad.ath: plik syntetyczny ułożony ręcznie (cp1250, CRLF, tabulatory). Liczby ob, kj, cj i wn pierwszych trzech pozycji są takie,
+jak w jawnych plikach ATH z gov.pl (NORMA 4.29); nazwy, podstawy i reszta są zmyślone. To nie jest plik z programu Norma.

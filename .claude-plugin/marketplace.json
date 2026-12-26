@@ -1,0 +1,14 @@
+{
+  "name": "warsztat-inzyniera",
+  "owner": {
+    "name": "krystianleman"
+  },
+  "description": "Warsztat inżyniera: pliki budowlane w Claude",
+  "plugins": [
+    {
+      "name": "warsztat-inzyniera",
+      "source": "./plugins/warsztat-inzyniera",
+      "description": "Dokładny odczyt i kontrola plików budowlanych (DWG, DXF, IFC, PDF, kosztorysy, geodezja, harmonogramy, Word, Excel), przedmiary, porównania rewizji, obliczenia pomocnicze i dokumenty budowy. Liczby tworzy skrypt, nie model."
+    }
+  ]
+}

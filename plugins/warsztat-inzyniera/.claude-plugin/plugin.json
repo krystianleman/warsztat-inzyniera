@@ -1,0 +1,16 @@
+{
+  "name": "warsztat-inzyniera",
+  "displayName": "Warsztat inżyniera",
+  "version": "0.1.0",
+  "description": "Dokładny odczyt i kontrola plików budowlanych (DWG, DXF, IFC, PDF, kosztorysy, geodezja, harmonogramy, Word, Excel), przedmiary, porównania rewizji, obliczenia pomocnicze i dokumenty budowy. Liczby tworzy skrypt, nie model.",
+  "author": {
+    "name": "Warsztat inżyniera"
+  },
+  "keywords": [
+    "budownictwo",
+    "dwg",
+    "ifc",
+    "przedmiar",
+    "kosztorys"
+  ]
+}

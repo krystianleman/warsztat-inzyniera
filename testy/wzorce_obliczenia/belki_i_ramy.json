@@ -1,0 +1,77 @@
+{
+ "format": "warsztat-obliczenia",
+ "wersja_formatu": 1,
+ "jednostki": {"dlugosc": "m", "przekroj": "mm", "sila": "kN", "naprezenie": "MPa"},
+ "zadania": [
+  {
+   "typ": "rama",
+   "nazwa": "Belka swobodnie podparta",
+   "norma": "PN-EN 1990:2004",
+   "materialy": [{"nazwa": "S235", "E": 210000}],
+   "przekroje": [{"nazwa": "IPE 300", "A": 5381, "I": 83560000}],
+   "wezly": [{"nazwa": "A", "x": 0, "y": 0}, {"nazwa": "B", "x": 6, "y": 0}],
+   "podpory": [{"wezel": "A", "ux": true, "uy": true, "fi": false}, {"wezel": "B", "ux": false, "uy": true, "fi": false}],
+   "prety": [{"nazwa": "B1", "od": "A", "do": "B", "material": "S235", "przekroj": "IPE 300", "polaczenie_od": "sztywne", "polaczenie_do": "sztywne"}],
+   "przypadki": [{"nazwa": "G"}, {"nazwa": "Q"}],
+   "obciazenia": [
+    {"rodzaj": "ciagle", "przypadek": "G", "pret": "B1", "kierunek": "Y", "q1": -10, "q2": -10, "x1": 0, "x2": 6},
+    {"rodzaj": "skupione", "przypadek": "Q", "pret": "B1", "kierunek": "Y", "P": -12, "x": 2}
+   ],
+   "kombinacje": [{"nazwa": "SGN", "stan": "SGN", "wspolczynniki": {"G": 1.35, "Q": 1.5}}, {"nazwa": "CHAR", "stan": "SGU", "wspolczynniki": {"G": 1.0, "Q": 1.0}}]
+  },
+  {
+   "typ": "rama",
+   "nazwa": "Wspornik",
+   "norma": "PN-EN 1990:2004",
+   "materialy": [{"nazwa": "S235", "E": 210000}],
+   "przekroje": [{"nazwa": "IPE 300", "A": 5381, "I": 83560000}],
+   "wezly": [{"nazwa": "A", "x": 0, "y": 0}, {"nazwa": "B", "x": 3, "y": 0}],
+   "podpory": [{"wezel": "A", "ux": true, "uy": true, "fi": true}],
+   "prety": [{"nazwa": "B1", "od": "A", "do": "B", "material": "S235", "przekroj": "IPE 300", "polaczenie_od": "sztywne", "polaczenie_do": "sztywne"}],
+   "przypadki": [{"nazwa": "G"}],
+   "obciazenia": [{"rodzaj": "skupione", "przypadek": "G", "pret": "B1", "kierunek": "Y", "P": -20, "x": 3}],
+   "kombinacje": [{"nazwa": "CHAR", "stan": "SGU", "wspolczynniki": {"G": 1.0}}]
+  },
+  {
+   "typ": "rama",
+   "nazwa": "Belka dwuprzęsłowa",
+   "norma": "PN-EN 1990:2004",
+   "materialy": [{"nazwa": "S235", "E": 210000}],
+   "przekroje": [{"nazwa": "IPE 300", "A": 5381, "I": 83560000}],
+   "wezly": [{"nazwa": "A", "x": 0, "y": 0}, {"nazwa": "B", "x": 5, "y": 0}, {"nazwa": "C", "x": 10, "y": 0}],
+   "podpory": [
+    {"wezel": "A", "ux": true, "uy": true, "fi": false},
+    {"wezel": "B", "ux": false, "uy": true, "fi": false},
+    {"wezel": "C", "ux": false, "uy": true, "fi": false}
+   ],
+   "prety": [
+    {"nazwa": "B1", "od": "A", "do": "B", "material": "S235", "przekroj": "IPE 300", "polaczenie_od": "sztywne", "polaczenie_do": "sztywne"},
+    {"nazwa": "B2", "od": "B", "do": "C", "material": "S235", "przekroj": "IPE 300", "polaczenie_od": "sztywne", "polaczenie_do": "sztywne"}
+   ],
+   "przypadki": [{"nazwa": "G"}],
+   "obciazenia": [
+    {"rodzaj": "ciagle", "przypadek": "G", "pret": "B1", "kierunek": "Y", "q1": -16, "q2": -16, "x1": 0, "x2": 5},
+    {"rodzaj": "ciagle", "przypadek": "G", "pret": "B2", "kierunek": "Y", "q1": -16, "q2": -16, "x1": 0, "x2": 5}
+   ],
+   "kombinacje": [{"nazwa": "CHAR", "stan": "SGU", "wspolczynniki": {"G": 1.0}}]
+  },
+  {
+   "typ": "rama",
+   "nazwa": "Rama dwuprzegubowa",
+   "norma": "PN-EN 1990:2004",
+   "materialy": [{"nazwa": "S235", "E": 210000}],
+   "przekroje": [{"nazwa": "IPE 300", "A": 1000000000.0, "I": 83560000}],
+   "wezly": [{"nazwa": "A", "x": 0, "y": 0}, {"nazwa": "B", "x": 0, "y": 4}, {"nazwa": "C", "x": 8, "y": 4}, {"nazwa": "D", "x": 8, "y": 0}],
+   "podpory": [{"wezel": "A", "ux": true, "uy": true, "fi": false}, {"wezel": "D", "ux": true, "uy": true, "fi": false}],
+   "prety": [
+    {"nazwa": "S1", "od": "A", "do": "B", "material": "S235", "przekroj": "IPE 300", "polaczenie_od": "sztywne", "polaczenie_do": "sztywne"},
+    {"nazwa": "R", "od": "B", "do": "C", "material": "S235", "przekroj": "IPE 300", "polaczenie_od": "sztywne", "polaczenie_do": "sztywne"},
+    {"nazwa": "S2", "od": "D", "do": "C", "material": "S235", "przekroj": "IPE 300", "polaczenie_od": "sztywne", "polaczenie_do": "sztywne"}
+   ],
+   "przypadki": [{"nazwa": "G"}],
+   "obciazenia": [{"rodzaj": "ciagle", "przypadek": "G", "pret": "R", "kierunek": "Y", "q1": -15, "q2": -15, "x1": 0, "x2": 8}],
+   "kombinacje": [{"nazwa": "CHAR", "stan": "SGU", "wspolczynniki": {"G": 1.0}}],
+   "opis": "Pole przekroju zawyżone celowo: wzór podręcznikowy pomija skrócenie prętów"
+  }
+ ]
+}

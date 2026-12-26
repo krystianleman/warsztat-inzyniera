@@ -1,0 +1,20 @@
+{
+ "format": "warsztat-obliczenia",
+ "wersja_formatu": 1,
+ "jednostki": {"dlugosc": "m", "przekroj": "mm", "sila": "kN", "naprezenie": "MPa"},
+ "zadania": [
+  {"typ": "przekroj", "nazwa": "Prostokąt 200x400", "ksztalt": {"rodzaj": "prostokat", "b": 200, "h": 400}},
+  {"typ": "przekroj", "nazwa": "IPE 300", "ksztalt": {"rodzaj": "dwuteownik", "h": 300, "b": 150, "tw": 7.1, "tf": 10.7, "r": 15}},
+  {"typ": "przekroj", "nazwa": "Rura 168,3x8", "ksztalt": {"rodzaj": "rura", "d": 168.3, "t": 8}},
+  {
+   "typ": "przekroj",
+   "nazwa": "Kątownik 100x60x10",
+   "ksztalt": {"rodzaj": "wielokat", "punkty": [[0, 0], [60, 0], [60, 10], [10, 10], [10, 100], [0, 100]], "otwory": []}
+  },
+  {
+   "typ": "przekroj",
+   "nazwa": "Skrzynka 200x300",
+   "ksztalt": {"rodzaj": "wielokat", "punkty": [[0, 0], [200, 0], [200, 300], [0, 300]], "otwory": [[[20, 20], [180, 20], [180, 280], [20, 280]]]}
+  }
+ ]
+}
